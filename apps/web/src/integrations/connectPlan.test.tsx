@@ -1,11 +1,12 @@
 import { type AgentClient, agentClients, english } from '@linedesk/actions'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, test } from 'vitest'
+import { CLOUD_ORIGIN } from '../help.ts'
 import { AgentSteps } from '../onboarding/AgentForm.tsx'
 import { connectPlan } from './connectPlan.ts'
 
 const ORIGIN = 'https://desk.example'
-const CLOUD = 'https://app.linedesk.ai'
+const CLOUD = CLOUD_ORIGIN
 const plan = (client: AgentClient, origin = ORIGIN) => connectPlan(client, origin, 'Linedesk', english.t)
 const render = (client: AgentClient, origin = ORIGIN) =>
   renderToStaticMarkup(<AgentSteps plan={plan(client, origin)} />)

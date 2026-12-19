@@ -9,6 +9,7 @@ import {
   type StartStep,
   type Words,
 } from '@linedesk/actions'
+import { CLOUD_ORIGIN } from '../help.ts'
 import {
   claudeCodeCommand,
   claudeInstallLink,
@@ -125,7 +126,7 @@ export function connectPlan(client: AgentClient, origin: string, brand: string, 
           { text: t('settings.integrations.mcp.chatgptStep3') },
         ],
       })
-      if (origin !== 'https://app.linedesk.ai') return custom
+      if (origin !== CLOUD_ORIGIN) return custom
       return {
         ...custom,
         open: {
